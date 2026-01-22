@@ -1,0 +1,24 @@
+name: praestituta-congenita
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - python=3.11
+  - pip
+  - pandas>=1.5
+  - numpy
+  # test/dev
+  - pytest>=7
+  # optional speedup for Levenshtein metric
+  - python-levenshtein
+  # optional for ANARCI metric (chain typing)
+  - anarci
+  # ImmunoMatch is published on PyPI; install via pip in the conda env.
+  - pip:
+      - ImmunoMatch
+      # transformers uses accelerate; ImmunoMatch triggers `Trainer.predict` which requires a compatible accelerate
+      - accelerate>=0.30.0
+      # helpful for prefetching models / offline cache workflows
+      - huggingface_hub
+
